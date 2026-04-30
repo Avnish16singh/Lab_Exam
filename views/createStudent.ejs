@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Student</title>
+  <style>
+  </style>
+</head>
+<body>
+  <h1>Create Student</h1>
+
+  <% if (message) { %>
+    <div class="message success"><%= message %></div>
+  <% } %>
+
+  <% if (error) { %>
+    <div class="message error"><%= error %></div>
+  <% } %>
+
+  <form action="/students" method="POST">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" required value="<%= formData.name || '' %>" />
+
+    <label for="rollNumber">Roll Number</label>
+    <input id="rollNumber" name="rollNumber" type="text" required value="<%= formData.rollNumber || '' %>" />
+
+    <label for="branch">Branch</label>
+    <input id="branch" name="branch" type="text" value="<%= formData.branch || '' %>" />
+
+    <label for="marks">Marks</label>
+    <input id="marks" name="marks" type="number" min="0" max="100" value="<%= formData.marks || '' %>" />
+
+    <button type="submit">Create Student</button>
+  </form>
+
+  <p><a href="/">Back to home</a></p>
+</body>
+</html>
